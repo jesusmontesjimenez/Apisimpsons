@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apisimpsons
+  labels:
+    app: apisimpsons
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apisimpsons
+  template:
+    metadata:
+      labels:
+        app: apisimpsons
+    spec:
+      containers:
+        - name: apisimpsons
+          # Image built and pushed to ACR
+          image: contenedrkubernete.azurecr.io/apisimpsons:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+      # If your registry is private, configure imagePullSecrets here
+      # imagePullSecrets:
+      # - name: my-registry-secret
